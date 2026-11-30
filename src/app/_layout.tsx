@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { HeaderButton } from '@/components/header-button';
+import { ReminderSync } from '@/components/reminder-sync';
 import { SiriActions } from '@/components/siri-actions';
 import { Colors, DisplayFont } from '@/constants/theme';
 import { SettingsProvider } from '@/context/settings-context';
@@ -52,6 +53,7 @@ export default function RootLayout() {
           <TrainingProvider>
             <StatusBar style="light" />
             <SiriActions />
+            <ReminderSync />
             <Stack
               screenOptions={{
                 // SDK 58 makes iOS headers transparent by default. Screens don't inset their content for
@@ -71,6 +73,9 @@ export default function RootLayout() {
               <Stack.Screen name="equipment" options={{ title: 'Your equipment', ...back }} />
               <Stack.Screen name="library" options={{ title: 'Exercise library', ...back }} />
               <Stack.Screen name="program" options={{ title: '', ...back }} />
+              <Stack.Screen name="plans" options={{ title: '', ...back }} />
+              <Stack.Screen name="challenge/[id]" options={{ title: '', ...back }} />
+              <Stack.Screen name="check-in" options={{ title: 'Check-in', ...close }} />
               <Stack.Screen name="cardio/[id]" options={{ title: '', ...back }} />
               <Stack.Screen
                 name="cardio-player/[id]"

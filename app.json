@@ -72,7 +72,8 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
       "permissions": [
-        "android.permission.MODIFY_AUDIO_SETTINGS"
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS"
       ]
     },
     "web": {
@@ -120,7 +121,13 @@
       ],
       "expo-status-bar",
       "expo-web-browser",
-      "expo-app-intents"
+      "expo-app-intents",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

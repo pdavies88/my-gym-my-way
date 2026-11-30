@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { AboutLink } from '@/components/about-link';
 import { Card } from '@/components/card';
 import { KeyboardDoneBar } from '@/components/keyboard-done-bar';
 import { ThemedText } from '@/components/themed-text';
@@ -176,9 +177,16 @@ export function BmiCard() {
         </ThemedText>
       )}
       <ThemedText type="small" themeColor="textSecondary" style={styles.disclaimer}>
-        BMI is a rough screening number for adults. It doesn’t account for muscle, age or body shape. This is general
-        wellness information, not medical advice. Talk to a doctor about your health.
+        How it’s worked out: BMI is your weight in kilograms divided by your height in meters, squared. The categories
+        are the World Health Organization’s adult categories, so this isn’t for anyone under 18. BMI is a rough
+        screening number. It doesn’t account for muscle, age or body shape. This is general wellness information, not
+        medical advice. Talk to a doctor about your health.
       </ThemedText>
+      <AboutLink
+        label="Source: World Health Organization, BMI"
+        url="https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index"
+        icon={{ ios: 'book', android: 'menu_book' }}
+      />
     </Card>
   );
 }

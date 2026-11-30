@@ -84,6 +84,12 @@ A Recover tab with guided mobility and stretch sessions, including 5-minute vers
 APPLE HEALTH AND THE LOCK SCREEN
 Turn on Apple Health to save finished sessions as workouts. Timed sessions then keep going with your phone locked, with the current move and countdown on the Lock Screen and in the Dynamic Island. The app only saves workouts. It never reads your health data.
 
+CHALLENGES
+Take on the 75-Day Commit (train, move outside and recover every day for 75 days) or the gentler 30-Day Soft Reset, with a rest day each week. Logged sessions tick off your daily tasks, and a calendar shows every day you've done.
+
+REMINDERS AND CHECK-INS
+Opt-in reminders on the days you choose, an evening check-in and a weekly check-in help you stay on track. All are off until you turn them on.
+
 WIDGET AND SIRI
 Start your next workout from the Home Screen widget, or say "Start my next workout in My Gym My Way". Siri can start any guided session too, like Quiet morning.
 
@@ -141,6 +147,33 @@ Answer **None** or **No** to every content question: violence, sexual content, p
 
 Apple updated this questionnaire in 2025, so the exact wording may differ. The expected result is the lowest age rating.
 
+## App Review Guidelines check
+
+Checked against the [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) dated October 16, 2026, on November 29, 2026.
+
+| Guideline | What it asks | How the app meets it |
+| --- | --- | --- |
+| 1.4.1 | Disclose data and methods behind health numbers, and remind people to see a doctor | The BMI card shows the formula, links the WHO source, says adults only, and tells people to talk to a doctor. Whatcha Eatin' was rejected for missing citations. |
+| 1.4, 1.4.5 | Don't urge activities that risk physical harm, including challenges | Challenges show a doctor and safety notice before starting, say to rest when sick or hurt, let people scale tasks, and offer "Keep going" so a missed day never forces a restart. Water has no fixed amount. |
+| 2.1, 2.3.1(a) | Complete builds; describe features specifically in the review notes | The notes cover HealthKit, the workout session, background audio, the Live Activity, the widget, Siri, reminders and challenges, with steps to reach each. |
+| 2.3.3, 2.3.8, 2.3.9 | Screenshots show the app in use, suit 4+, and use material you have rights to | All eight are real screens. One shows a YouTube player frame credited to its channel; swap it for a scrolled view if Apple asks. |
+| 2.3.7, 5.2.1, 4.1 | No trademarks in metadata; no copycat names | Challenges are "75-Day Commit" and "30-Day Soft Reset", with our own rules. "75 Hard" appears nowhere in the app, the listing or the keywords. |
+| 2.5.4 | Background modes only for their purpose | "audio" plays spoken cues and chimes, only during a timed session with Apple Health on. The workout session keeps that session's timer running. The rejected `workout-processing` key is gone. |
+| 2.5.9 | Don't alter standard switches | Cues play with the silent switch on, as workout apps do, and duck other audio. Volume buttons are untouched. |
+| 2.5.11 | Siri phrases relate to the app | Every phrase includes the app name and starts the app's own workouts. |
+| 2.5.16, 4.4 | Widgets and notifications relate to the app, no marketing | The widget shows the next workout and streak. Reminders are about the person's own training. |
+| 4.2, 4.3 | Useful, not a simple timer or a copy | The notes lead with equipment-based planning, set logging, programs and challenges. Murmurlight was rejected under 4.3(a); this listing names what is specific to the app. |
+| 4.5.4 | Notifications never required | Reminders are local, opt-in and off by default. Everything works without them. |
+| 5.1.1(i) | Privacy policy in the app and in App Store Connect | Me → About links it. It covers Apple Health, reminders, check-ins and YouTube. |
+| 5.1.1(ii), 5.1.3(i) | Clear purpose strings; disclose health data | The Health strings say the app only saves workouts and never reads. The policy names the data type: workouts. |
+| 5.1.1(iv) | No manipulative permission requests | The Apple Health card says "Continue" and "Not now", not "Allow", and shows once. Reminder permission is asked only when a switch is turned on. Whatcha Eatin' was rejected for an "Allow" button. |
+| 5.1.2(i) | Don't require system features | Nothing needs notifications or Health. |
+| 5.1.3(ii) | No false Health data, no health data in iCloud | Only finished sessions are saved, with real start and end times. Discarded sessions are dropped. No iCloud or CloudKit storage. |
+| 5.2.2, 5.2.3 | Rights to third-party content; no downloading from YouTube | Videos stream through YouTube's official embed under its terms, credited with a link. Nothing is downloaded or cached. |
+| 5.6 | No forced reviews or custom review prompts | The app never asks for a review. |
+
+**Still on you:** check the locked-phone timer on a real iPhone, and confirm the support page's contact email works (guideline 1.5).
+
 ## Regulated medical device
 
 **No.**
@@ -158,39 +191,34 @@ These notes also answer the six questions in Apple's "Guideline 2.1 - Informatio
 
 ```
 1. SCREEN RECORDING
-Attached: a recording on a physical iPhone running the latest iOS, starting from launch. It shows choosing equipment, starting a 4-week program, logging sets with weights, the progress chart, a guided cardio session continuing on the Lock Screen, the history and streak calendar, and the BMI calculator. The app has no account registration or login, no user-generated content shared with other users, and no paid content or in-app purchases.
+Attached: a recording on a physical iPhone on the latest iOS, from launch. It shows choosing equipment, a 4-week program, logging sets, a challenge, a guided session continuing on the Lock Screen, and History. No login, no user-generated content shared between users, no in-app purchases.
 
 2. PURPOSE AND AUDIENCE
-My Gym My Way helps adults who train at home plan workouts with the equipment they own. Most workout apps assume a full commercial gym or hide plans behind a subscription. This app asks which equipment the user has, then generates or lets them build workouts that use only that equipment. Each exercise has form cues and a demonstration video embedded from YouTube. The app is free, with no paywall, ads, account or analytics, and everything except the videos works offline.
+My Gym My Way helps adults who train at home plan workouts with the equipment they own. It is free, with no paywall, ads, account or analytics, and works offline except for exercise videos.
 
-What makes it different: it plans only from the equipment you own; it logs every set and suggests the next step up (double progression); it builds 4-week programs that repeat so weights can climb; and it has 60+ guided timed sessions, including quiet no-jumping workouts for early mornings, boxing and plyometric stations, and class-style bootcamps built from the user's cardio machines. Apple Health, a Lock Screen Live Activity, a Home Screen widget and Siri shortcuts are built for this app.
+What makes it different: it plans only from the user's own equipment; logs every set and suggests the next step up; builds 4-week programs that repeat so weights climb; runs its own 75-day and 30-day challenges; and has 60+ guided timed sessions, including quiet no-jumping workouts, boxing and plyometric stations, and bootcamps built from the user's cardio machines. Apple Health, a Live Activity, a widget, Siri shortcuts and opt-in reminders are built for this app.
 
-3. SETUP AND TEST INSTRUCTIONS
-No login, credentials or sample files are needed.
-a. Launch the app. On the Train tab, tap "Choose equipment", tick a few items (for example Dumbbells and Weight bench) and go back.
-b. Tap "Generate". Pick a focus and a length. Tap "Shuffle" to get a new mix, or swap a single exercise. Tap "Save workout".
-c. Tap any exercise to open its detail page with its YouTube demonstration video. Tap play. The credit line under the video opens it on YouTube.
-d. From the saved workout, tap "Start workout". Under each exercise, tap "Log a set", enter a weight and reps, and add more sets. The exercise ticks itself off at the target number of sets. Tap "Finish workout". Open any exercise again to see the progress chart and the suggested next step.
-d2. On the Train tab, tap "4-week program", choose the days a week and tap "Start this program". The Train tab then shows the next workout. History shows the streak calendar.
-d3. Widget and Siri (iPhone): add the "Next workout" widget from the Home Screen, or say "Start my next workout in My Gym My Way" or "Start Quiet morning in My Gym My Way".
-e. Open the Cardio tab, choose any session ("No-equipment HIIT" needs no gear) and tap "Start session". The timer shows each step with chimes and a spoken cue. Tap the skip button to move through steps, then the X and "Save and end".
-f. Open the History tab to see the sessions. Open it and tap "Delete from history" to remove it.
-g. Open the Me tab. Enter a height and weight to see the BMI and its category. Switch between US and metric units.
-h. Me > Feedback has switches for sounds and voice. Me > About links to the privacy policy and support page.
-i. Apple Health (optional, iPhone only): open any cardio session and tap "Turn on" on the Apple Health card, or use Me > Apple Health, and allow Workouts. Start a session and lock the phone: the timer, chimes and voice keep going, and the Lock Screen shows the step and its countdown as a Live Activity. Finish the session, and it appears in the Health app under Workouts.
+3. TEST INSTRUCTIONS
+No login or sample files are needed.
+a. Train tab: tap "Choose equipment", tick Dumbbells and Weight bench, go back.
+b. Tap "Generate", pick a focus, tap "Start now". Under an exercise, tap "Log a set", change weight and reps with - and +, add sets, then "Finish". Open the exercise again to see its progress chart.
+c. Train tab: "Programs and challenges". Start the 4-week program, or open "30-Day Soft Reset" and tap Start. Logged sessions tick off its tasks.
+d. Cardio tab: open "No-equipment HIIT", tap "Start session", use skip, then the X and "Save and end".
+e. Me tab: BMI calculator, sound and voice switches, and "Reminders and check-ins" (all off until turned on; turning one on asks for notification permission). "Check in now" opens the check-in screen.
+f. Apple Health (optional): Me > Apple Health, allow Workouts. Start a timed session and lock the phone: the timer and voice continue and the Lock Screen shows a Live Activity. The finished session appears in Health under Workouts.
+g. Widget and Siri: add the "Next workout" widget, or say "Start my next workout in My Gym My Way".
 
 BACKGROUND MODES AND HEALTHKIT
-The app uses HealthKit only to save finished workouts (the workout type and its start and end time). It never reads Health data. While a timed session is going, the app runs an HKWorkoutSession (iOS 26 and later), so the timer keeps running with the phone locked. The "audio" background mode plays the spoken coaching cues and countdown chimes during that workout. Both are used only while a workout the user started is running, and only when the user turned on Apple Health.
+HealthKit is used only to save finished workouts (type, start and end). The app never reads Health data. During a timed session it runs an HKWorkoutSession (iOS 26+) so the timer keeps running when locked, and the "audio" background mode plays its spoken cues. Both run only during a workout the user started, with Apple Health turned on.
 
 4. EXTERNAL SERVICES
-YouTube, for exercise demonstration videos. Each exercise embeds one public YouTube video with YouTube's own embedded player, in privacy-enhanced mode (youtube-nocookie.com). The app has no backend server, authentication service, payment processor, analytics, crash reporting or advertising SDK. It also opens its own privacy policy and support pages in an in-app browser when the user taps them. All user data is stored on the device.
+YouTube only, for exercise demonstration videos, embedded with YouTube's player in privacy-enhanced mode. No backend, analytics, crash reporting or ads. Reminders are local notifications. All data stays on the device.
 
 5. REGIONAL DIFFERENCES
-The app works the same in every region. All features are available everywhere, and users can choose US or metric units.
+None. Users choose US or metric units.
 
 6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
-The app is not a medical device and does not diagnose, treat or manage any medical condition. It gives general fitness information for adults. The BMI calculator uses the standard formula and World Health Organization adult categories, and says in the app that it is not medical advice.
-The exercise videos are public YouTube videos shown through YouTube's embedded player under YouTube's Terms of Service. Each is credited to its channel, with a link to watch it on YouTube. The exercise text was written for this app. Fonts are Archivo under the SIL Open Font License.
+Not a medical device; general fitness information for adults. The BMI calculator shows its formula, cites and links the WHO adult categories in the app, says it is not for under-18s, and reminds users to talk to a doctor. Challenges show a "check with a doctor" safety notice before starting, tell users to rest when sick or hurt, and never force a restart after a missed day. Videos are public YouTube videos under YouTube's Terms of Service, each credited with a link to YouTube. Exercise text and challenge rules were written for this app. Fonts: Archivo, SIL Open Font License.
 
 Privacy policy: https://pdavies88.github.io/my-gym-my-way/privacy/
 Support: https://pdavies88.github.io/my-gym-my-way/support/
@@ -208,6 +236,7 @@ Apple asks for a recording on a physical iPhone running the latest iOS, starting
    3. Tap **4-week program**, pick 3 days and tap **Start this program**, then **Start workout**.
    4. Under the first exercise, tap **Log a set**, set a weight and reps with the − and + buttons, and add two more sets. Do the same for one more exercise, then tap **Finish** and confirm.
    5. Tap an exercise's video button to show the demo, then go back.
+   5b. Train tab: tap **Programs and challenges**, open **30-Day Soft Reset**, tap **Start** and show today's tasks.
    6. Cardio tab: open **Quiet morning**, tap **Turn on** on the Apple Health card and allow Workouts, then **Start session**. Lock the phone for a few seconds to show the Lock Screen countdown, unlock, then tap the X and **Save and end**.
    7. History tab: show the streak calendar, then open a session.
    8. Me tab: enter a height and weight to show the BMI, then **About → Privacy policy**.

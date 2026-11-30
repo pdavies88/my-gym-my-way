@@ -10,6 +10,8 @@ export const KEYS = {
   sessions: 'sessions.v1',
   activeSession: 'activeSession.v1',
   program: 'program.v1',
+  challenge: 'challenge.v1',
+  checkIns: 'checkIns.v1',
 } as const;
 
 const FocusSchema = z.enum(['full', 'upper', 'lower', 'push', 'pull', 'core', 'conditioning']);
@@ -35,6 +37,18 @@ export const SettingsSchema = z.object({
    * person hasn't been asked yet; false means they said no or turned it off.
    */
   appleHealth: z.boolean().optional(),
+  /**
+   * Opt-in reminders. Each is off until the person turns it on. Times are minutes after midnight;
+   * days are 0 for Sunday to 6 for Saturday.
+   */
+  reminders: z
+    .object({
+      workout: z.object({ minutes: z.number().min(0).max(1439), days: z.array(z.number().min(0).max(6)) }).optional(),
+      checkIn: z.object({ minutes: z.number().min(0).max(1439) }).optional(),
+      weekly: z.boolean().optional(),
+    })
+    .optional()
+    .catch(undefined),
   /** True once the person has read and closed the "before you start" health note. */
   healthNoteSeen: z.boolean().optional(),
 });
@@ -122,3 +136,27 @@ export const ProgramSchema = z.object({
   done: z.record(z.string(), z.string()),
 });
 export type Program = z.infer<typeof ProgramSchema>;
+
+/** A run of a day-count challenge. Days count from `startDay`, the midnight it began. */
+export const ChallengeRunSchema = z.object({
+  challengeId: z.string(),
+  startDay: z.number(),
+  /** 1 for the first try. Restarting after a missed day adds one. */
+  attempt: z.number(),
+  /** Manually ticked task ids, by day index as a string. */
+  ticks: z.record(z.string(), z.array(z.string())),
+  restDays: z.array(z.number()),
+  /** Missed days before this index were carried on past, so they no longer break a strict run. */
+  carriedOnFrom: z.number(),
+});
+export type ChallengeRun = z.infer<typeof ChallengeRunSchema>;
+
+/** A daily or weekly check-in: how the person felt, and an optional note. */
+export const CheckInSchema = z.object({
+  id: z.string(),
+  at: z.number(),
+  /** 1 (rough) to 5 (great). */
+  feeling: z.number().min(1).max(5),
+  note: z.string().max(500).optional(),
+});
+export type CheckIn = z.infer<typeof CheckInSchema>;

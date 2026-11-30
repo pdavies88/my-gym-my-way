@@ -98,7 +98,7 @@ export default function CardioOverviewScreen() {
             Health as workouts. You can change this any time in Me.
           </ThemedText>
           <View style={styles.healthButtons}>
-            <Button title="Turn on" compact style={styles.flex} onPress={() => void health.setEnabled(true)} />
+            <Button title="Continue" compact style={styles.flex} onPress={() => void health.setEnabled(true)} />
             <Button
               title="Not now"
               compact

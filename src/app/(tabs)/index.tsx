@@ -18,6 +18,7 @@ import { useTraining } from '@/context/training-context';
 import { useStartProgramDay } from '@/hooks/use-start-program-day';
 import { useTheme } from '@/hooks/use-theme';
 import { FOCUS_LABELS } from '@/lib/generator';
+import { dayIndex, getChallenge, runSummary } from '@/lib/challenges';
 import { nextProgramDay, programProgress } from '@/lib/program';
 import { weekStreak } from '@/lib/streak';
 import { formatClockTime, startOfWeek } from '@/lib/time';
@@ -25,7 +26,7 @@ import { formatClockTime, startOfWeek } from '@/lib/time';
 export default function TrainScreen() {
   const theme = useTheme();
   const { settings, updateSettings } = useSettings();
-  const { workouts, sessions, active, program } = useTraining();
+  const { workouts, sessions, active, program, challenge: run } = useTraining();
   const startDay = useStartProgramDay();
   const next = program ? nextProgramDay(program) : null;
   // "Now" refreshes when the tab gains focus, so the greeting and week count stay current.
@@ -33,6 +34,42 @@ export default function TrainScreen() {
   useFocusEffect(useCallback(() => setNow(Date.now()), []));
   const startTimes = sessions.map((s) => s.startedAt);
   const thisWeek = startTimes.filter((t) => t >= startOfWeek(now)).length;
+
+  // The challenge in progress, with today's tasks at a glance.
+  const challenge = run ? getChallenge(run.challengeId) : undefined;
+  const summary = challenge && run ? runSummary(challenge, run, sessions, now) : null;
+  const today = summary && challenge && run ? summary.days[Math.min(challenge.days - 1, dayIndex(run, now))] : null;
+  const challengeCard =
+    challenge && summary && today ? (
+      <Card>
+        <ThemedText type="eyebrow" themeColor="tint">
+          {challenge.name} · {summary.finished ? 'complete' : `day ${summary.day} of ${challenge.days}`}
+        </ThemedText>
+        <ThemedText type="heading">
+          {summary.finished
+            ? 'You finished it'
+            : today.state === 'rest'
+              ? 'Rest day'
+              : `${today.tasks.filter((t) => t.done).length} of ${today.tasks.length} tasks done today`}
+        </ThemedText>
+        <ProgressBar progress={summary.doneDays / challenge.days} />
+        <View style={styles.programButtons}>
+          <Button
+            title="Today"
+            compact
+            style={styles.flex}
+            onPress={() => router.push({ pathname: '/challenge/[id]', params: { id: challenge.id } })}
+          />
+          <Button
+            title="All plans"
+            compact
+            variant="secondary"
+            style={styles.flex}
+            onPress={() => router.push('/plans')}
+          />
+        </View>
+      </Card>
+    ) : null;
 
   return (
     <Screen>
@@ -113,19 +150,21 @@ export default function TrainScreen() {
               />
             </View>
           </Card>
-        ) : (
+        ) : null}
+      </Animated.View>
+
+      <Animated.View entering={FadeInDown.delay(90).duration(350)}>
+        {challengeCard ?? (
           <PressableScale
             accessibilityRole="button"
-            accessibilityLabel={
-              program ? 'Program complete. Build a new one' : 'Follow a 4-week program built from your equipment'
-            }
-            onPress={() => router.push('/program')}
+            accessibilityLabel="Programs and challenges"
+            onPress={() => router.push('/plans')}
             style={[styles.workout, { backgroundColor: theme.card, borderColor: theme.tint }]}>
-            <Icon name={{ ios: 'calendar', android: 'calendar_month' }} size={22} color={theme.tint} />
+            <Icon name={{ ios: 'flag.fill', android: 'flag' }} size={22} color={theme.tint} />
             <View style={styles.workoutText}>
-              <ThemedText type="heading">{program ? 'Program complete' : '4-week program'}</ThemedText>
+              <ThemedText type="heading">Programs and challenges</ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
-                {program ? 'Build the next one' : 'A plan built from your gear, getting stronger each week'}
+                4-week program, 75-Day Commit, 30-Day Soft Reset
               </ThemedText>
             </View>
             <Icon name={{ ios: 'chevron.right', android: 'chevron_right' }} size={16} color={theme.textSecondary} />

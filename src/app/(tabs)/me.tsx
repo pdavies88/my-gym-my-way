@@ -6,6 +6,7 @@ import { AboutLink } from '@/components/about-link';
 import { BmiCard } from '@/components/bmi-card';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
+import { ReminderSettings } from '@/components/reminder-settings';
 import { Screen, SectionHeader } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Tag } from '@/components/tag';
@@ -79,6 +80,18 @@ export default function MeScreen() {
             </ThemedText>
           )}
         </Card>
+      </View>
+
+      <View style={styles.group}>
+        <SectionHeader title="Reminders and check-ins" />
+        <ReminderSettings />
+        <Button
+          title="Check in now"
+          variant="secondary"
+          compact
+          icon={{ ios: 'checkmark.bubble', android: 'rate_review' }}
+          onPress={() => router.push('/check-in')}
+        />
       </View>
 
       {health.available && (

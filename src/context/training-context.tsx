@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 
 import type { Focus } from '@/lib/generator';
 import type { CircuitPlan } from '@/lib/circuit';
+import { startRun } from '@/lib/challenges';
 import { newId } from '@/lib/id';
 import { updateNextWorkoutWidget } from '@/lib/next-workout-widget';
 import { markProgramDay, nextProgramDay, programDayName } from '@/lib/program';
@@ -10,11 +11,15 @@ import { useStoredState } from '@/hooks/use-stored-state';
 import { readJson, readList } from '@/lib/storage/kv';
 import {
   ActiveSessionSchema,
+  ChallengeRunSchema,
+  CheckInSchema,
   KEYS,
   ProgramSchema,
   SavedWorkoutSchema,
   SessionLogSchema,
   type ActiveSession,
+  type ChallengeRun,
+  type CheckIn,
   type Program,
   type ProgramDayRef,
   type SavedWorkout,
@@ -60,6 +65,20 @@ type TrainingContextValue = {
   }) => SessionLog;
   discardSession: () => void;
   deleteSession: (id: string) => void;
+  /** The challenge in progress, if any. Only one runs at a time. */
+  challenge: ChallengeRun | null;
+  startChallenge: (challengeId: string) => void;
+  /** Ticks or unticks a manual task on a challenge day. */
+  toggleChallengeTask: (dayIndex: number, taskId: string) => void;
+  /** Marks or unmarks a rest day. */
+  toggleRestDay: (dayIndex: number) => void;
+  /** Starts the same challenge again from day 1 today, as the next attempt. */
+  restartChallenge: () => void;
+  /** Keeps going after a missed day on a strict challenge, so earlier misses stop breaking it. */
+  carryOnChallenge: (fromDayIndex: number) => void;
+  endChallenge: () => void;
+  checkIns: CheckIn[];
+  addCheckIn: (entry: { feeling: number; note?: string }) => void;
 };
 
 const TrainingContext = createContext<TrainingContextValue | null>(null);
@@ -67,6 +86,7 @@ const TrainingContext = createContext<TrainingContextValue | null>(null);
 // Caps keep storage small: a saved workout or a history entry is well under 1 KB.
 export const MAX_WORKOUTS = 100;
 const MAX_SESSIONS = 500;
+const MAX_CHECK_INS = 400;
 
 export function TrainingProvider({ children }: { children: ReactNode }) {
   // Every change goes through `update`, which works on the newest value and saves in order, so quick
@@ -81,6 +101,11 @@ export function TrainingProvider({ children }: { children: ReactNode }) {
   const [program, updateProgram, programRef] = useStoredState(KEYS.program, () =>
     readJson(KEYS.program, ProgramSchema.nullable(), null),
   );
+
+  const [challenge, updateChallenge] = useStoredState(KEYS.challenge, () =>
+    readJson(KEYS.challenge, ChallengeRunSchema.nullable(), null),
+  );
+  const [checkIns, updateCheckIns] = useStoredState(KEYS.checkIns, () => readList(KEYS.checkIns, CheckInSchema));
 
   // Keep the home screen widget in step with the program and history.
   useEffect(() => {
@@ -209,6 +234,39 @@ export function TrainingProvider({ children }: { children: ReactNode }) {
   };
   const deleteSession = (id: string) => updateSessions((list) => list.filter((s) => s.id !== id));
 
+  const startChallenge = (challengeId: string) => {
+    updateChallenge(() => startRun(challengeId, Date.now()));
+  };
+  const toggleChallengeTask = (dayIndex: number, taskId: string) => {
+    updateChallenge((run) => {
+      if (!run) return run;
+      const key = String(dayIndex);
+      const ticked = run.ticks[key] ?? [];
+      const next = ticked.includes(taskId) ? ticked.filter((id) => id !== taskId) : [...ticked, taskId];
+      return { ...run, ticks: { ...run.ticks, [key]: next } };
+    });
+  };
+  const toggleRestDay = (dayIndex: number) => {
+    updateChallenge((run) => {
+      if (!run) return run;
+      const resting = run.restDays.includes(dayIndex);
+      return { ...run, restDays: resting ? run.restDays.filter((d) => d !== dayIndex) : [...run.restDays, dayIndex] };
+    });
+  };
+  const restartChallenge = () => {
+    updateChallenge((run) => (run ? startRun(run.challengeId, Date.now(), run.attempt + 1) : run));
+  };
+  const carryOnChallenge = (fromDayIndex: number) => {
+    updateChallenge((run) => (run ? { ...run, carriedOnFrom: Math.max(run.carriedOnFrom, fromDayIndex) } : run));
+  };
+  const endChallenge = () => {
+    updateChallenge(() => null);
+  };
+  const addCheckIn = ({ feeling, note }: { feeling: number; note?: string }) => {
+    const entry: CheckIn = { id: newId(), at: Date.now(), feeling, ...(note?.trim() ? { note: note.trim() } : {}) };
+    updateCheckIns((list) => [entry, ...list].slice(0, MAX_CHECK_INS));
+  };
+
   return (
     <TrainingContext
       value={{
@@ -227,6 +285,15 @@ export function TrainingProvider({ children }: { children: ReactNode }) {
         logCardio,
         discardSession,
         deleteSession,
+        challenge,
+        startChallenge,
+        toggleChallengeTask,
+        toggleRestDay,
+        restartChallenge,
+        carryOnChallenge,
+        endChallenge,
+        checkIns,
+        addCheckIn,
       }}>
       {children}
     </TrainingContext>
