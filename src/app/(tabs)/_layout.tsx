@@ -7,6 +7,10 @@ const colors = Colors.dark;
 export default function TabLayout() {
   return (
     <NativeTabs
+      // On iOS 18 and earlier the native tab bar turns transparent at the end of a scroll, and on
+      // screens that don't scroll, so the icons float over the content. Keep the background on.
+      // iOS 26 and later draws the bar with Liquid Glass and ignores this.
+      disableTransparentOnScrollEdge
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundSelected}
       tintColor={colors.tint}

@@ -10,6 +10,7 @@ import { PressableScale } from '@/components/pressable-scale';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen, SectionHeader } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { SourcesLink } from '@/components/sources-link';
 import { Spacing } from '@/constants/theme';
 import { useTraining } from '@/context/training-context';
 import { useTheme } from '@/hooks/use-theme';
@@ -111,6 +112,7 @@ function ChallengeIntro({ challenge, other }: { challenge: Challenge; other: Cha
           pain or pressure, dizziness, or shortness of breath that’s unusual for you. This is general fitness guidance,
           not medical advice.
         </ThemedText>
+        <SourcesLink />
       </Card>
 
       <Button title={`Start ${challenge.name}`} icon={{ ios: 'flag.fill', android: 'flag' }} onPress={start} />

@@ -6,14 +6,15 @@ Everything App Store Connect asks for, ready to paste. Fill these in under **App
 
 - [x] The repo is public and GitHub Pages serves `docs/`. Both URLs below opened on November 19, 2026.
 - [x] The app links to the privacy policy and support page from **Me → About**. Apple requires this.
-- [x] A TestFlight build installs and works on your iPhone. Version 1.3.0, build 9.
+- [x] A TestFlight build installs and works on your iPhone. Version 1.3.0, build 11. Build 12 adds the Sources and safety screen and is the one to submit.
 - [ ] On a real iPhone with Apple Health on, a locked phone keeps the timer, voice and Lock Screen countdown going. It worked in the simulator.
-- [ ] App information, pricing and the version page are filled in from this file.
-- [ ] Screenshots are uploaded. See [Screenshots](#screenshots). The 6.9-inch set is in `store/screenshots/app-store/`.
-- [ ] The App Privacy questionnaire is answered. See [App Privacy](#app-privacy-questionnaire).
-- [ ] The age rating questionnaire is answered.
-- [ ] The screen recording is attached and the App Review notes are pasted in. See [App Review information](#app-review-information).
-- [ ] The build is selected on the version page, then **Add for Review → Submit**.
+- [x] App information, pricing and the version page are filled in from this file. Description and notes updated December 14, 2026. Sign-in required is off.
+- [x] Screenshots are uploaded. App Store Connect now asks for the 6.3-inch set (`store/screenshots/app-store/6.3-inch/`), uploaded December 14, 2026.
+- [x] The App Privacy questionnaire is answered: Data Not Collected. See [App Privacy](#app-privacy-questionnaire).
+- [x] The age rating questionnaire is answered. App Store Connect shows 9+.
+- [x] The regulated medical device declaration is saved as No (App Compliance).
+- [x] The App Review notes are pasted in. The screen recording is offered on request. See [App Review information](#app-review-information).
+- [ ] Build 12 is selected on the version page, then **Add for Review → Submit**.
 
 ## Name check
 
@@ -104,16 +105,16 @@ FREE. FOR REAL.
 - Works offline, except the exercise videos
 - Your workouts, history and measurements stay on your phone
 
-My Gym My Way gives general fitness information for adults. It is not medical advice. Talk to a doctor before starting a new exercise program.
+My Gym My Way gives general fitness information for adults. It is not medical advice. Talk to a doctor before starting a new exercise program. The app's Sources and safety screen links every piece of training guidance to its published source.
 ```
 
 ### Keywords (100 characters, comma-separated, no spaces)
 
 ```
-workout,tracker,log,program,dumbbell,kettlebell,strength,home,lifting,planner,hiit,rower,boxing,free
+workout,tracker,log,program,dumbbell,kettlebell,strength,home,lifting,planner,hiit,rower,boxing
 ```
 
-"gym" also appears in the name, and Apple indexes the name. Swap words here freely, but leave out other companies' trademarks.
+"gym" also appears in the name, and Apple indexes the name. Swap words here freely, but leave out other companies' trademarks and pricing words such as "free" (guideline 2.3.7).
 
 ## App Privacy questionnaire
 
@@ -149,11 +150,11 @@ Apple updated this questionnaire in 2025, so the exact wording may differ. The e
 
 ## App Review Guidelines check
 
-Checked against the [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) dated October 16, 2026, on November 29, 2026.
+Checked against the [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) dated October 16, 2026, on November 29 and again on December 14, 2026. Apple has published no guideline changes since October 16.
 
 | Guideline | What it asks | How the app meets it |
 | --- | --- | --- |
-| 1.4.1 | Disclose data and methods behind health numbers, and remind people to see a doctor | The BMI card shows the formula, links the WHO source, says adults only, and tells people to talk to a doctor. Whatcha Eatin' was rejected for missing citations. |
+| 1.4.1 | Disclose data and methods behind health numbers, and remind people to see a doctor | **Me → About → Sources and safety** explains and cites effort levels, heart rate zones, set suggestions, the program, weekly activity, Tabata, stretching, water and BMI, with a doctor reminder. It is linked from the BMI card, every cardio session, the program and each challenge, and `docs/sources/` mirrors it (`npm run generate:sources`). A test checks every source is an https link. Whatcha Eatin' was rejected for missing citations. |
 | 1.4, 1.4.5 | Don't urge activities that risk physical harm, including challenges | Challenges show a doctor and safety notice before starting, say to rest when sick or hurt, let people scale tasks, and offer "Keep going" so a missed day never forces a restart. Water has no fixed amount. |
 | 2.1, 2.3.1(a) | Complete builds; describe features specifically in the review notes | The notes cover HealthKit, the workout session, background audio, the Live Activity, the widget, Siri, reminders and challenges, with steps to reach each. |
 | 2.3.3, 2.3.8, 2.3.9 | Screenshots show the app in use, suit 4+, and use material you have rights to | All eight are real screens. One shows a YouTube player frame credited to its channel; swap it for a scrolled view if Apple asks. |
@@ -171,6 +172,8 @@ Checked against the [App Store Review Guidelines](https://developer.apple.com/ap
 | 5.1.3(ii) | No false Health data, no health data in iCloud | Only finished sessions are saved, with real start and end times. Discarded sessions are dropped. No iCloud or CloudKit storage. |
 | 5.2.2, 5.2.3 | Rights to third-party content; no downloading from YouTube | Videos stream through YouTube's official embed under its terms, credited with a link. Nothing is downloaded or cached. |
 | 5.6 | No forced reviews or custom review prompts | The app never asks for a review. |
+| 2.5.19 | No hidden, dormant or undocumented features | Every feature is in the listing and the notes. There are no feature flags or remote switches. |
+| 2.5.14 | Consent and an indicator when recording user activity | The app records nothing in the background. Sessions are saved only when the user finishes one. |
 
 **Still on you:** check the locked-phone timer on a real iPhone, and confirm the support page's contact email works (guideline 1.5).
 
@@ -191,7 +194,7 @@ These notes also answer the six questions in Apple's "Guideline 2.1 - Informatio
 
 ```
 1. SCREEN RECORDING
-Attached: a recording on a physical iPhone on the latest iOS, from launch. It shows choosing equipment, a 4-week program, logging sets, a challenge, a guided session continuing on the Lock Screen, and History. No login, no user-generated content shared between users, no in-app purchases.
+A recording on a physical iPhone, from launch, is available on request. No login, no user-generated content shared between users, no in-app purchases.
 
 2. PURPOSE AND AUDIENCE
 My Gym My Way helps adults who train at home plan workouts with the equipment they own. It is free, with no paywall, ads, account or analytics, and works offline except for exercise videos.
@@ -204,8 +207,8 @@ a. Train tab: tap "Choose equipment", tick Dumbbells and Weight bench, go back.
 b. Tap "Generate", pick a focus, tap "Start now". Under an exercise, tap "Log a set", change weight and reps with - and +, add sets, then "Finish". Open the exercise again to see its progress chart.
 c. Train tab: "Programs and challenges". Start the 4-week program, or open "30-Day Soft Reset" and tap Start. Logged sessions tick off its tasks.
 d. Cardio tab: open "No-equipment HIIT", tap "Start session", use skip, then the X and "Save and end".
-e. Me tab: BMI calculator, sound and voice switches, and "Reminders and check-ins" (all off until turned on; turning one on asks for notification permission). "Check in now" opens the check-in screen.
-f. Apple Health (optional): Me > Apple Health, allow Workouts. Start a timed session and lock the phone: the timer and voice continue and the Lock Screen shows a Live Activity. The finished session appears in Health under Workouts.
+e. Me tab: BMI calculator, "Sources and safety" (every health source), sound and voice switches, and "Reminders and check-ins" (all off until turned on; turning one on asks for notification permission). "Check in now" opens the check-in screen.
+f. Apple Health (optional): on a cardio session tap "Continue" on the Apple Health card, or use Me > Apple Health, and allow Workouts. Start a timed session and lock the phone: the timer and voice continue and the Lock Screen shows a Live Activity. The finished session appears in Health under Workouts.
 g. Widget and Siri: add the "Next workout" widget, or say "Start my next workout in My Gym My Way".
 
 BACKGROUND MODES AND HEALTHKIT
@@ -218,7 +221,7 @@ YouTube only, for exercise demonstration videos, embedded with YouTube's player 
 None. Users choose US or metric units.
 
 6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
-Not a medical device; general fitness information for adults. The BMI calculator shows its formula, cites and links the WHO adult categories in the app, says it is not for under-18s, and reminds users to talk to a doctor. Challenges show a "check with a doctor" safety notice before starting, tell users to rest when sick or hurt, and never force a restart after a missed day. Videos are public YouTube videos under YouTube's Terms of Service, each credited with a link to YouTube. Exercise text and challenge rules were written for this app. Fonts: Archivo, SIL Open Font License.
+Not a medical device; general fitness information for adults. Me > About > "Sources and safety" explains and cites every piece of health guidance: effort levels (CDC talk test), heart rate zones (American Heart Association, with a caveat that 220 minus age is rough), set suggestions and the program (ACSM position stands), weekly activity (CDC, WHO), Tabata (the 1996 study), stretching (AHA), water (CDC) and BMI (WHO, CDC). It is linked from the BMI card, every cardio session, the program and each challenge, and is also on the website. The BMI card says it is not for under-18s, and every screen reminds users to talk to a doctor. Challenges show a "check with a doctor" safety notice before starting, tell users to rest when sick or hurt, and never force a restart after a missed day. Videos are public YouTube videos under YouTube's Terms of Service, each credited with a link to YouTube. Exercise text and challenge rules were written for this app. Fonts: Archivo, SIL Open Font License.
 
 Privacy policy: https://pdavies88.github.io/my-gym-my-way/privacy/
 Support: https://pdavies88.github.io/my-gym-my-way/support/
@@ -226,7 +229,9 @@ Support: https://pdavies88.github.io/my-gym-my-way/support/
 
 ### Screen recording for App Review
 
-Apple asks for a recording on a physical iPhone running the latest iOS, starting from launch.
+Apple asks new developer accounts for a recording on a physical iPhone running the latest iOS, starting from launch. This account already has approved apps, so the notes offer it on request. Record it if Apple asks.
+
+Locking the phone stops a screen recording, so these steps never lock it. Notification Center shows the same Live Activity as the Lock Screen.
 
 1. Update the iPhone to the latest iOS. Delete the app, then reinstall the build you submitted from TestFlight, so the first-run equipment prompt appears.
 2. Add **Screen Recording** to Control Center (Settings → Control Center) if it isn't there. Swipe down from the top right and tap the record button. The countdown gives you 3 seconds.
@@ -237,9 +242,9 @@ Apple asks for a recording on a physical iPhone running the latest iOS, starting
    4. Under the first exercise, tap **Log a set**, set a weight and reps with the − and + buttons, and add two more sets. Do the same for one more exercise, then tap **Finish** and confirm.
    5. Tap an exercise's video button to show the demo, then go back.
    5b. Train tab: tap **Programs and challenges**, open **30-Day Soft Reset**, tap **Start** and show today's tasks.
-   6. Cardio tab: open **Quiet morning**, tap **Turn on** on the Apple Health card and allow Workouts, then **Start session**. Lock the phone for a few seconds to show the Lock Screen countdown, unlock, then tap the X and **Save and end**.
+   6. Cardio tab: open **Quiet morning**, tap **Continue** on the Apple Health card and allow Workouts, then **Start session**. Swipe up to the Home Screen: the countdown shows in the Dynamic Island. Swipe down from the top-left corner to open Notification Center, which shows the same Live Activity as the Lock Screen. Swipe up, open the app again, then tap the X and **Save and end**.
    7. History tab: show the streak calendar, then open a session.
-   8. Me tab: enter a height and weight to show the BMI, then **About → Privacy policy**.
+   8. Me tab: enter a height and weight to show the BMI. Turn on **Workout reminder** and allow notifications. Then tap **About → Sources and safety**, scroll, go back and tap **Privacy policy**.
 4. Stop recording from the red status indicator. The video is saved to Photos.
 5. AirDrop it to your Mac. Attach it to your reply in App Store Connect. If the upload is too large, export a smaller copy with QuickTime (File → Export As → 1080p) and try again.
 

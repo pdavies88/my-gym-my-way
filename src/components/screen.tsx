@@ -47,7 +47,7 @@ export function Screen({
 export function SectionHeader({ title, action }: { title: string; action?: ReactNode }) {
   return (
     <View style={styles.sectionHeader}>
-      <ThemedText type="eyebrow" themeColor="textSecondary">
+      <ThemedText type="eyebrow" themeColor="textSecondary" accessibilityRole="header">
         {title}
       </ThemedText>
       {action}

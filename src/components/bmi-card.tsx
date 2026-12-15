@@ -6,6 +6,7 @@ import { AboutLink } from '@/components/about-link';
 import { Card } from '@/components/card';
 import { KeyboardDoneBar } from '@/components/keyboard-done-bar';
 import { ThemedText } from '@/components/themed-text';
+import { SourcesLink } from '@/components/sources-link';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSettings } from '@/context/settings-context';
 import { useTheme } from '@/hooks/use-theme';
@@ -187,6 +188,7 @@ export function BmiCard() {
         url="https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index"
         icon={{ ios: 'book', android: 'menu_book' }}
       />
+      <SourcesLink label="All sources and safety" />
     </Card>
   );
 }

@@ -9,6 +9,7 @@ import { Screen, SectionHeader } from '@/components/screen';
 import { SessionVideos } from '@/components/session-videos';
 import { Tag } from '@/components/tag';
 import { ThemedText } from '@/components/themed-text';
+import { SourcesLink } from '@/components/sources-link';
 import { Spacing } from '@/constants/theme';
 import { useSettings } from '@/context/settings-context';
 import { useAppleHealth } from '@/hooks/use-apple-health';
@@ -141,6 +142,7 @@ export default function CardioOverviewScreen() {
             affects your heart rate, go by feel instead. This is general fitness guidance, not medical advice. Stop if
             you feel chest pain or pressure, dizziness, or shortness of breath that’s unusual for you.
           </ThemedText>
+          <SourcesLink label="How effort and heart rate are worked out" />
         </Card>
       </View>
 

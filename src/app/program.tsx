@@ -12,6 +12,7 @@ import { Screen, SectionHeader } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Tag } from '@/components/tag';
 import { ThemedText } from '@/components/themed-text';
+import { SourcesLink } from '@/components/sources-link';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSettings } from '@/context/settings-context';
 import { useTraining } from '@/context/training-context';
@@ -57,6 +58,7 @@ function ProgramSetup() {
           The same workouts repeat each week, built from your equipment, so you can add a little weight or a few reps
           every time. Week 4 is lighter so your body can recover. Each week also suggests one cardio session.
         </ThemedText>
+        <SourcesLink label="How the program and set suggestions work" />
       </View>
 
       <View style={styles.group}>

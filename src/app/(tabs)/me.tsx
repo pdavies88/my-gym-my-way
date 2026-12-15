@@ -11,6 +11,7 @@ import { Screen, SectionHeader } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Tag } from '@/components/tag';
 import { ThemedText } from '@/components/themed-text';
+import { SourcesLink } from '@/components/sources-link';
 import { AppName } from '@/constants/brand';
 import { Spacing } from '@/constants/theme';
 import { useSettings } from '@/context/settings-context';
@@ -143,6 +144,7 @@ export default function MeScreen() {
               icon={{ ios: 'envelope', android: 'mail' }}
             />
           </View>
+          <SourcesLink />
           <ThemedText type="mono" themeColor="textSecondary">
             v{Constants.expoConfig?.version ?? '1.0.0'}
           </ThemedText>
