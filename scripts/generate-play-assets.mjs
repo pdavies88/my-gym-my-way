@@ -27,8 +27,7 @@ const featureGraphic = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" hei
   <polygon points="860,0 1024,0 1024,500 700,500" fill="#121412"/>
   <polygon points="990,0 1024,0 1024,60 870,500 830,500" fill="#C8FF2E" opacity="0.9"/>
   ${logo}
-  <text x="380" y="215" font-family="Archivo" font-weight="800" font-size="64" fill="#F4F5F2">MY GYM</text>
-  <text x="380" y="285" font-family="Archivo" font-weight="800" font-size="64" fill="#F4F5F2">MY WAY</text>
+  <text x="380" y="285" font-family="Archivo" font-weight="800" font-size="64" fill="#F4F5F2">METTLEBELL</text>
   <text x="382" y="340" font-family="Archivo" font-weight="600" font-size="28" fill="#C8FF2E">Workouts built from the gear you own</text>
   <text x="382" y="380" font-family="Archivo" font-weight="600" font-size="22" fill="#A7AEAA">Free · No paywall · No account</text>
 </svg>`;

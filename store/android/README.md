@@ -18,7 +18,7 @@ Answers and files for the Play Console. The steps follow `react-native-expo-play
 
 | Field | Answer |
 | --- | --- |
-| App name | My Gym My Way |
+| App name | Mettlebell: Home Gym Workouts |
 | Default language | English (United States) |
 | App or game | App |
 | Free or paid | Free. This can't be changed to paid later. |
@@ -50,7 +50,7 @@ Later builds can go up with `npx eas-cli@latest submit --platform android` once 
 
 | Field | Value |
 | --- | --- |
-| App name | My Gym My Way |
+| App name | Mettlebell: Home Gym Workouts |
 | Short description (80) | Free home gym workouts built from the equipment you own. No paywall. |
 | Full description (4,000) | The App Store description in `store/README.md` |
 | Graphics | The files in the table above |

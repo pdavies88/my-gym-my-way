@@ -1,6 +1,6 @@
 import AppIntents
 
-/// Siri phrases for My Gym My Way. Every phrase must include \(.applicationName).
+/// Siri phrases for Mettlebell. Every phrase must include \(.applicationName).
 struct AppShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(

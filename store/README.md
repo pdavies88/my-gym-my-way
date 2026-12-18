@@ -1,6 +1,6 @@
 # App Store release kit
 
-Everything App Store Connect asks for, ready to paste. Fill these in under **App Store Connect → Apps → My Gym My Way**.
+Everything App Store Connect asks for, ready to paste. Fill these in under **App Store Connect → Apps → My Gym My Way** (renamed to Mettlebell in the next version).
 
 ## Go-live checklist
 
@@ -14,9 +14,9 @@ Everything App Store Connect asks for, ready to paste. Fill these in under **App
 - [x] The age rating questionnaire is answered. App Store Connect shows 9+.
 - [x] The regulated medical device declaration is saved as No (App Compliance).
 - [x] The App Review notes are pasted in. The screen recording is offered on request. See [App Review information](#app-review-information).
-- [ ] Build 12 is selected on the version page, then **Add for Review → Submit**.
+- [x] Build 12 is selected on the version page and submitted for review on December 14, 2026. Status: Waiting for Review.
 
-## Name check
+## Name check (original name)
 
 On October 15, 2026, I searched the US App Store and Google Play for "My Gym My Way".
 
@@ -25,6 +25,62 @@ On October 15, 2026, I searched the US App Store and Google Play for "My Gym My 
 - **Trademark risk:** "My Gym" is the brand of My Gym Enterprises, a children's fitness franchise. "My Gym My Way" is a longer phrase in a different market, but a trademark search on USPTO is worth doing before a public launch.
 
 If App Store Connect says the name is taken when you create the record, keep "My Gym My Way" as the home-screen name and list it as something like "My Gym My Way: Home Workouts".
+
+## Rename to Mettlebell for the next version
+
+Status: renamed in the code on December 17, 2026. Not yet entered in App Store Connect. 1.3.0 shipped as "My Gym My Way". The name can change only with a new version.
+
+**Why rename:** "My", "gym" and "way" are words that thousands of apps also match, so a new app with no ratings ranks below them. The name also overlaps with My Gym, a children's fitness franchise. The new name keeps the "M" so the icon stays the same.
+
+### Name check, December 17, 2026
+
+I searched the US App Store (iTunes Search API) and the web for each candidate.
+
+| Candidate | App Store results | Web | Verdict |
+| --- | --- | --- | --- |
+| **Mettlebell** | 0 | No product or brand found | Recommended |
+| Mightset | 0 | Close to "Mighty: Workout Tracker" and "Mindset Fitness" | Backup, easy to confuse |
+| Mettle, Motiv8, Maxwell, Marbell | Existing apps use the exact name | | Rejected |
+| Makeshift | Several "MakeShift" apps | | Rejected |
+
+"Mettlebell" joins "mettle" and "kettlebell". It reads as strength training. One risk: people may read it as a typo for "kettlebell".
+
+**USPTO search, December 17, 2026** (tmsearch.uspto.gov, wordmark search):
+
+- "mettlebell" and "metalbell": no results. I tested the search box with "kettlebell" first, and it returned 95 results, so the empty results are real.
+- "mettle": 114 results. Live marks in class 9 (software) or class 41 (training) are METTLE EVENTS (footraces), FORGING METTLE (business training), METTLEHAWK (pilot training), METTLEFORK (cooking), CODEMETTLE and AIRMETTLE (IT software), and METTLELITE (camera cases). None covers fitness apps or workout training.
+- A plain METTLE mark for a men's health app (serial 98137953) and METTLE FITNESS (serial 85452561) exist, but both are dead.
+
+This search is a screening check, not legal clearance. It does not cover state marks, unregistered use or other countries. Ask a trademark attorney if you plan to register the name.
+
+### Proposed listing
+
+| Field | Value | Length |
+| --- | --- | --- |
+| Name | Mettlebell: Home Gym Workouts | 29 / 30 |
+| Subtitle | Strength plans for your gear | 28 / 30 |
+| Home-screen name (`app.json` `name`) | Mettlebell | 10 |
+
+Keywords (98 / 100). No word repeats the name or subtitle, because Apple counts each word once across all three fields.
+
+```
+tracker,log,program,dumbbell,kettlebell,lifting,hiit,rower,boxing,equipment,garage,weights,routine
+```
+
+Compared with 1.3.0: I removed "home", "strength" and "planner", because the name and subtitle now cover them. I added "equipment", "garage", "weights" and "routine".
+
+### What changed and what stayed
+
+I changed the visible name in `app.json`, the app source, the Siri intents, the widget, `README.md`, `PLAN.md`, the `docs/` website pages and `scripts/generate-sources-page.mjs`.
+
+These stay the same on purpose: the bundle ID `com.pdavies.mygymmyway`, the `mygymmyway://` link scheme the widget uses, the Expo slug `my-gym-my-way`, and the website URLs. Changing any of them would break installed apps, the EAS project link or the store URLs.
+
+### To ship the rename
+
+1. Bump the version in `app.json` and build with EAS.
+2. In App Store Connect, add the new version, then enter the name, subtitle and keywords from this section.
+3. Retake any screenshot that shows the old name, such as the widget's "MY GYM MY WAY" label.
+4. Update the Google Play listing name.
 
 ## URLs
 
@@ -40,8 +96,8 @@ These URLs assume the GitHub repo is `pdavies88/my-gym-my-way`. Change them if t
 
 | Field | Value | Limit |
 | --- | --- | --- |
-| Name | My Gym My Way | 30 |
-| Subtitle | Home workouts from your gear | 30 |
+| Name | Mettlebell: Home Gym Workouts | 30 |
+| Subtitle | Strength plans for your gear | 30 |
 | Primary category | Health & Fitness | |
 | Secondary category | Sports | |
 | Content rights | Yes, it shows third-party content: embedded YouTube videos, played through YouTube's own embedded player under YouTube's Terms of Service and credited to each channel | |
@@ -57,7 +113,7 @@ Workouts built from the gear you own. Log every set, follow a 4-week plan and se
 ### Description (4,000 characters)
 
 ```
-My Gym My Way builds home workouts from the equipment you actually own, then helps you get stronger every week.
+Mettlebell builds home workouts from the equipment you actually own, then helps you get stronger every week.
 
 Tick off your gear once: dumbbells, a barbell, a rack, a bench, kettlebells, bands, a pull-up bar, a cable machine, a suspension trainer, a boxing bag or cardio machines. Bodyweight is always included. Every workout and every exercise fits what you have.
 
@@ -92,7 +148,7 @@ REMINDERS AND CHECK-INS
 Opt-in reminders on the days you choose, an evening check-in and a weekly check-in help you stay on track. All are off until you turn them on.
 
 WIDGET AND SIRI
-Start your next workout from the Home Screen widget, or say "Start my next workout in My Gym My Way". Siri can start any guided session too, like Quiet morning.
+Start your next workout from the Home Screen widget, or say "Start my next workout in Mettlebell". Siri can start any guided session too, like Quiet morning.
 
 SEE EVERY MOVE
 Every exercise has step-by-step form cues and a short demonstration video from a fitness coach, so you know exactly what to do.
@@ -105,16 +161,16 @@ FREE. FOR REAL.
 - Works offline, except the exercise videos
 - Your workouts, history and measurements stay on your phone
 
-My Gym My Way gives general fitness information for adults. It is not medical advice. Talk to a doctor before starting a new exercise program. The app's Sources and safety screen links every piece of training guidance to its published source.
+Mettlebell gives general fitness information for adults. It is not medical advice. Talk to a doctor before starting a new exercise program. The app's Sources and safety screen links every piece of training guidance to its published source.
 ```
 
 ### Keywords (100 characters, comma-separated, no spaces)
 
 ```
-workout,tracker,log,program,dumbbell,kettlebell,strength,home,lifting,planner,hiit,rower,boxing
+tracker,log,program,dumbbell,kettlebell,lifting,hiit,rower,boxing,equipment,garage,weights,routine
 ```
 
-"gym" also appears in the name, and Apple indexes the name. Swap words here freely, but leave out other companies' trademarks and pricing words such as "free" (guideline 2.3.7).
+"home", "gym" and "workouts" are in the name, and "strength", "plans" and "gear" are in the subtitle. Apple indexes both, so do not repeat those words here. Swap words here freely, but leave out other companies' trademarks and pricing words such as "free" (guideline 2.3.7).
 
 ## App Privacy questionnaire
 
@@ -197,7 +253,7 @@ These notes also answer the six questions in Apple's "Guideline 2.1 - Informatio
 A recording on a physical iPhone, from launch, is available on request. No login, no user-generated content shared between users, no in-app purchases.
 
 2. PURPOSE AND AUDIENCE
-My Gym My Way helps adults who train at home plan workouts with the equipment they own. It is free, with no paywall, ads, account or analytics, and works offline except for exercise videos.
+Mettlebell helps adults who train at home plan workouts with the equipment they own. It is free, with no paywall, ads, account or analytics, and works offline except for exercise videos.
 
 What makes it different: it plans only from the user's own equipment; logs every set and suggests the next step up; builds 4-week programs that repeat so weights climb; runs its own 75-day and 30-day challenges; and has 60+ guided timed sessions, including quiet no-jumping workouts, boxing and plyometric stations, and bootcamps built from the user's cardio machines. Apple Health, a Live Activity, a widget, Siri shortcuts and opt-in reminders are built for this app.
 
@@ -209,7 +265,7 @@ c. Train tab: "Programs and challenges". Start the 4-week program, or open "30-D
 d. Cardio tab: open "No-equipment HIIT", tap "Start session", use skip, then the X and "Save and end".
 e. Me tab: BMI calculator, "Sources and safety" (every health source), sound and voice switches, and "Reminders and check-ins" (all off until turned on; turning one on asks for notification permission). "Check in now" opens the check-in screen.
 f. Apple Health (optional): on a cardio session tap "Continue" on the Apple Health card, or use Me > Apple Health, and allow Workouts. Start a timed session and lock the phone: the timer and voice continue and the Lock Screen shows a Live Activity. The finished session appears in Health under Workouts.
-g. Widget and Siri: add the "Next workout" widget, or say "Start my next workout in My Gym My Way".
+g. Widget and Siri: add the "Next workout" widget, or say "Start my next workout in Mettlebell".
 
 BACKGROUND MODES AND HEALTHKIT
 HealthKit is used only to save finished workouts (type, start and end). The app never reads Health data. During a timed session it runs an HKWorkoutSession (iOS 26+) so the timer keeps running when locked, and the "audio" background mode plays its spoken cues. Both run only during a workout the user started, with Apple Health turned on.
@@ -271,7 +327,7 @@ The shots in `screenshots/` itself are older Expo Go captures for Google Play. T
 
 | Field | Value | Limit |
 | --- | --- | --- |
-| App name | My Gym My Way | 30 |
+| App name | Mettlebell: Home Gym Workouts | 30 |
 | Short description | Free home gym workouts built from the equipment you own. No paywall. | 80 |
 | Full description | Same as the App Store description above | 4,000 |
 | App icon | `store/android/play-icon-512.png` | 512 × 512 |

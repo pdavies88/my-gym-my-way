@@ -1,5 +1,5 @@
 /**
- * The My Gym My Way mark: a slanted, hard-edged "M" racked over a loaded barbell, in acid lime
+ * The Mettlebell mark: a slanted, hard-edged "M" racked over a loaded barbell, in acid lime
  * on a near-black tile.
  *
  * This file is the single source for the logo. `scripts/generate-brand-assets.mjs` renders the

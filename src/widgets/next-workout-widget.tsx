@@ -30,7 +30,7 @@ const NextWorkoutWidget = (props: NextWorkoutWidgetProps, environment: WidgetEnv
   const nextBlock = (
     <VStack alignment="leading" spacing={2}>
       <Text modifiers={[font({ weight: 'bold', size: 11 }), foregroundStyle(accent)]}>
-        {props.next ? 'UP NEXT' : 'MY GYM MY WAY'}
+        {props.next ? 'UP NEXT' : 'METTLEBELL'}
       </Text>
       <Text modifiers={[font({ weight: 'heavy', size: 17 }), foregroundStyle(text), lineLimit(2)]}>{title}</Text>
       <Text modifiers={[font({ size: 12 }), foregroundStyle(secondary), lineLimit(2)]}>{detail}</Text>

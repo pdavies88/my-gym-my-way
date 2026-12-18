@@ -1,1 +1,1 @@
-export const AppName = 'My Gym My Way';
+export const AppName = 'Mettlebell';

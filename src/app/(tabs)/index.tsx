@@ -99,7 +99,7 @@ export default function TrainScreen() {
           <Card>
             <ThemedText type="heading">Before you start</ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              My Gym My Way gives general fitness guidance for adults. It isn’t medical advice. Check with a doctor
+              Mettlebell gives general fitness guidance for adults. It isn’t medical advice. Check with a doctor
               before you start a new program, especially if you have a health condition, an injury or are pregnant. Stop
               if you feel chest pain or pressure, dizziness, or shortness of breath that’s unusual for you.
             </ThemedText>

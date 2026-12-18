@@ -1,4 +1,4 @@
-# My Gym My Way: plan
+# Mettlebell: plan
 
 A free home-gym workout app with no paywall, no account and no backend. You pick the equipment you own, and the app builds workouts from it. During a session you tick off exercises. Each exercise has a short demonstration video from YouTube.
 
@@ -6,7 +6,7 @@ A free home-gym workout app with no paywall, no account and no backend. You pick
 
 | Topic | Decision |
 | --- | --- |
-| Name | My Gym My Way. Check the App Store and Google Play for collisions before branding. |
+| Name | Mettlebell. Check the App Store and Google Play for collisions before branding. |
 | Bundle ID and package | `com.pdavies.mygymmyway`. Both become permanent after the first store upload. |
 | Backend | None. All data stays on the device. There are no API keys, so App Review needs no test credentials. |
 | Cost | Free. Every dependency is open source. |

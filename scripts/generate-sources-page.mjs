@@ -24,8 +24,8 @@ const page = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sources and safety – My Gym My Way</title>
-    <meta name="description" content="The published guidelines behind My Gym My Way's training advice, with safety notes." />
+    <title>Sources and safety – Mettlebell</title>
+    <meta name="description" content="The published guidelines behind Mettlebell's training advice, with safety notes." />
     <link rel="icon" href="../favicon.png" />
     <link rel="stylesheet" href="../styles.css" />
   </head>
@@ -33,12 +33,12 @@ const page = `<!doctype html>
     <main>
       <header>
         <a href="../"><img src="../logo.png" alt="" /></a>
-        <a href="../" class="brand">My Gym My Way</a>
+        <a href="../" class="brand">Mettlebell</a>
       </header>
 
       <h1>Sources and safety</h1>
       <p>The app shows the same information under <strong>Me → About → Sources and safety</strong>.</p>
-      <p>My Gym My Way gives general fitness information for adults. It is not medical advice. Check with a doctor before you start a new exercise program.</p>
+      <p>Mettlebell gives general fitness information for adults. It is not medical advice. Check with a doctor before you start a new exercise program.</p>
 
 ${topics}
 

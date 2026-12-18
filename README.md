@@ -1,4 +1,4 @@
-# My Gym My Way
+# Mettlebell
 
 A free home-gym workout app. Pick the equipment you own, generate or build workouts from it, tick off exercises as you go, run them as a station bootcamp, follow guided cardio, mobility and stretch sessions, check your BMI, and watch a demo video of every exercise. No paywall, no account, no backend. Your data stays on the phone.
 

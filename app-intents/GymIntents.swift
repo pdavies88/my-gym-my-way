@@ -1,7 +1,7 @@
 import AppIntents
 internal import ExpoAppIntents
 
-/// Opens My Gym My Way and starts the next workout in the person's program.
+/// Opens Mettlebell and starts the next workout in the person's program.
 struct StartNextWorkoutIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Next Workout"
   static let description = IntentDescription("Starts the next workout in your 4-week program.")
@@ -14,7 +14,7 @@ struct StartNextWorkoutIntent: AppIntent {
   }
 }
 
-/// Opens My Gym My Way and starts a guided session, such as Quiet morning or 5-minute stretch.
+/// Opens Mettlebell and starts a guided session, such as Quiet morning or 5-minute stretch.
 struct StartSessionIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Session"
   static let description = IntentDescription("Starts a guided cardio, quiet, mobility or stretch session.")

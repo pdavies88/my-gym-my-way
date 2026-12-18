@@ -33,7 +33,7 @@ export function ReminderSettings() {
       save(patch);
       return;
     }
-    Alert.alert('Notifications are off', 'To get reminders, allow notifications for My Gym My Way in Settings.', [
+    Alert.alert('Notifications are off', 'To get reminders, allow notifications for Mettlebell in Settings.', [
       { text: 'Not now', style: 'cancel' },
       { text: 'Open Settings', onPress: () => void Linking.openSettings() },
     ]);

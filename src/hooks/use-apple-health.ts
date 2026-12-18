@@ -20,7 +20,7 @@ export function useAppleHealth() {
     if (!granted) {
       Alert.alert(
         'Apple Health is off',
-        'To save workouts, allow it in the Health app: tap your profile, then Apps, then My Gym My Way, and turn on Workouts.',
+        'To save workouts, allow it in the Health app: tap your profile, then Apps, then Mettlebell, and turn on Workouts.',
       );
     }
   };
