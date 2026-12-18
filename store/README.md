@@ -79,7 +79,7 @@ These stay the same on purpose: the bundle ID `com.pdavies.mygymmyway`, the `myg
 
 1. Bump the version in `app.json` and build with EAS.
 2. In App Store Connect, add the new version, then enter the name, subtitle and keywords from this section.
-3. Retake any screenshot that shows the old name, such as the widget's "MY GYM MY WAY" label.
+3. Upload the relabeled Train screenshot. I redrew the "MY GYM MY WAY" label as "METTLEBELL" in all three copies of it on December 17, 2026. No other screenshot shows the name.
 4. Update the Google Play listing name.
 
 ## URLs
